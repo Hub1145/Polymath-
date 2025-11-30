@@ -39,7 +39,7 @@ def enter_position(client: ClobClient, market_info: dict, config: dict):
         The response from the place_order call, or None if it fails.
     """
     no_token_id = market_info["no_token_id"]
-    logging.info(f"Executing entry for market: {market_info['question']} ({no_token_id})")
+    logging.info(f"🛒 Executing entry for market: {market_info['question']} ({no_token_id})")
 
     best_bid_price = get_best_bid(client, no_token_id)
     if best_bid_price is None:
@@ -63,10 +63,10 @@ def enter_position(client: ClobClient, market_info: dict, config: dict):
         order_builder = OrderBuilder(client.get_exchange(), client.get_chain_id(), signer)
         signed_order = order_builder.build_order(order_args)
         resp = client.post_order(signed_order)
-        logging.info(f"Successfully placed Limit Buy order for {size} 'No' contracts at {best_bid_price}.")
+        logging.info(f"✅ Successfully placed Limit Buy order for {size} 'No' contracts at {best_bid_price}.")
         return resp
     except Exception as e:
-        logging.error(f"Failed to place Limit Buy order: {e}")
+        logging.error(f"❌ Failed to place Limit Buy order: {e}")
         return None
 
 def exit_position(client: ClobClient, filled_order_id: str, entry_price: float, config: dict):
@@ -100,7 +100,7 @@ def exit_position(client: ClobClient, filled_order_id: str, entry_price: float, 
     # Price must be a multiple of 1e-6
     exit_price = round(exit_price, 6)
 
-    logging.info(f"Placing Limit Sell for token {token_id} at target price {exit_price}.")
+    logging.info(f"💰 Placing Limit Sell for token {token_id} at target price {exit_price}.")
 
     order_args = OrderArgs(
         price=str(exit_price),
@@ -115,7 +115,7 @@ def exit_position(client: ClobClient, filled_order_id: str, entry_price: float, 
         order_builder = OrderBuilder(client.get_exchange(), client.get_chain_id(), signer)
         signed_order = order_builder.build_order(order_args)
         resp = client.post_order(signed_order)
-        logging.info(f"Successfully placed Limit Sell order for {size} contracts at {exit_price}.")
+        logging.info(f"✅ Successfully placed Limit Sell order for {size} contracts at {exit_price}.")
         # Return info needed for the main loop to track this exit order
         return {
             "order_id": resp.order_id,
@@ -124,7 +124,7 @@ def exit_position(client: ClobClient, filled_order_id: str, entry_price: float, 
             "placed_at": time.time()
         }
     except Exception as e:
-        logging.error(f"Failed to place Limit Sell order: {e}")
+        logging.error(f"❌ Failed to place Limit Sell order: {e}")
         return None
 
 def emergency_market_sell(client: ClobClient, token_id: str, size: str):
@@ -136,7 +136,7 @@ def emergency_market_sell(client: ClobClient, token_id: str, size: str):
         token_id: The token to sell.
         size: The number of contracts to sell.
     """
-    logging.warning(f"Executing emergency Market Sell for {size} contracts of token {token_id}.")
+    logging.warning(f"🆘 Executing emergency Market Sell for {size} contracts of token {token_id}.")
     order_args = OrderArgs(
         # Price is not needed for market orders, but a placeholder is good practice.
         price="0",
@@ -150,8 +150,8 @@ def emergency_market_sell(client: ClobClient, token_id: str, size: str):
         order_builder = OrderBuilder(client.get_exchange(), client.get_chain_id(), signer)
         signed_order = order_builder.build_order(order_args)
         resp = client.post_order(signed_order)
-        logging.info("Emergency Market Sell order placed successfully.")
+        logging.info("✅ Emergency Market Sell order placed successfully.")
         return resp
     except Exception as e:
-        logging.error(f"Failed to place emergency Market Sell order: {e}")
+        logging.error(f"❌ Failed to place emergency Market Sell order: {e}")
         return None

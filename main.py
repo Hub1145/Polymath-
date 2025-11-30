@@ -76,11 +76,11 @@ def main():
     open_exit_orders = {}  # K: exit_order_id, V: {details}
 
     # -- Main Loop --
-    logging.info("Starting main monitoring loop...")
+    logging.info("🚀 Starting main monitoring loop...")
     while True:
         try:
             # -- Phase 2: Monitor Prices for Triggers --
-            logging.info("Checking prices for triggers...")
+            logging.info("📡 Checking prices for triggers...")
             for market in eligible_markets:
                 condition_id = market["condition_id"]
 
@@ -120,7 +120,7 @@ def main():
                     try:
                         order_status = client.get_order(pos["order_id"])
                         if order_status.is_filled:
-                            logging.info(f"Entry order {pos['order_id']} for {cid} is FILLED!")
+                            logging.info(f"🎉 Entry order {pos['order_id']} for {cid} is FILLED!")
                             exit_order_details = exit_position(client, pos["order_id"], pos["entry_price"], config)
                             if exit_order_details:
                                 open_exit_orders[exit_order_details["order_id"]] = exit_order_details
@@ -159,7 +159,7 @@ def main():
 
         # Wait for the next poll interval
         poll_interval = config["strategy"]["poll_interval_seconds"]
-        logging.info(f"Waiting for {poll_interval} seconds before next cycle...")
+        logging.info(f"⏳ Waiting for {poll_interval} seconds before next cycle...")
         time.sleep(poll_interval)
 
 

@@ -15,7 +15,7 @@ def scan_and_filter_markets(client: ClobClient, config: dict):
         A list of dictionaries, where each dictionary represents a filtered market
         with its baseline price.
     """
-    logging.info("Starting market scan...")
+    logging.info("🔎 Starting market scan...")
     filtered_markets = []
 
     try:
@@ -24,7 +24,7 @@ def scan_and_filter_markets(client: ClobClient, config: dict):
         logging.error(f"Failed to fetch markets: {e}")
         return []
 
-    logging.info(f"Fetched {len(markets)} markets. Applying filters...")
+    logging.info(f"Fetched {len(markets.data)} markets. Applying filters...")
 
     for market in markets.data:
         # 1. Binary Only Filter
@@ -56,7 +56,7 @@ def scan_and_filter_markets(client: ClobClient, config: dict):
             "baseline_price": yes_price
         })
 
-    logging.info(f"Found {len(filtered_markets)} markets matching the criteria.")
+    logging.info(f"✅ Found {len(filtered_markets)} markets matching the criteria.")
     return filtered_markets
 
 if __name__ == '__main__':
