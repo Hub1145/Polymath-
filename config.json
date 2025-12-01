@@ -1,0 +1,20 @@
+{
+  "api": {
+    "host": "https://clob.polymarket.com",
+    "chain_id": 137,
+    "api_key": "YOUR_API_KEY_HERE",
+    "api_secret": "YOUR_API_SECRET_HERE",
+    "api_passphrase": "YOUR_API_PASSPHRASE_HERE"
+  },
+  "strategy": {
+    "spike_threshold_absolute": 0.20,
+    "min_volume_usd": 1000,
+    "trade_size_usdc": 10,
+    "poll_interval_seconds": 60,
+    "profit_target_percent": 0.13,
+    "blacklisted_tags": ["Sports", "Crypto", "NFL", "NBA"]
+  },
+  "logging": {
+    "level": "INFO"
+  }
+}
